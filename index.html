@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prayer Times Wallpaper</title>
+<meta name="claude:search" content="A full-screen desktop wallpaper showing the five daily Islamic prayer times (Fajr, Dhuhr, Asr, Maghrib, Isha) as illustrated cards, with the current prayer highlighted and a live clock card. Resembles a prayer-time widget or smart-display screen. Light, soft, minimal look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg1:#f4f5f7;--bg2:#fbf9f5;--ink:#22252a;--sub:#6b6f76;--gold:#a8742a;--glow:rgba(214,170,80,.55);
+  --frame:#fff;--card:rgba(255,255,255,.88);--line:rgba(0,0,0,.06);--shadow:rgba(30,30,40,.14);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg1:#16181c;--bg2:#1f1e1c;--ink:#eceae6;--sub:#9a9ca1;--gold:#e0b25f;--glow:rgba(224,178,95,.45);--frame:#2a2c31;--card:rgba(40,42,47,.75);--line:rgba(255,255,255,.08);--shadow:rgba(0,0,0,.5)}
+}
+:root[data-theme="dark"]{--bg1:#16181c;--bg2:#1f1e1c;--ink:#eceae6;--sub:#9a9ca1;--gold:#e0b25f;--glow:rgba(224,178,95,.45);--frame:#2a2c31;--card:rgba(40,42,47,.75);--line:rgba(255,255,255,.08);--shadow:rgba(0,0,0,.5)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;min-height:100vh;background:linear-gradient(135deg,var(--bg1) 0%,var(--bg1) 35%,var(--bg2) 75%,var(--bg1) 100%);color:var(--ink);font-family:"Jost","Helvetica Neue",Arial,sans-serif;font-weight:300;overflow:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 75% 20%,rgba(255,255,255,.55),transparent 55%);pointer-events:none}
+main{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;padding:0 5vw}
+.row{display:flex;gap:2.4vw;width:100%;max-width:1400px;margin-bottom:6vh}
+.p{flex:1;text-align:center;min-width:0}
+.frame{aspect-ratio:1;background:var(--frame);padding:2.3%;border-radius:3px;box-shadow:0 6px 22px var(--shadow);transition:box-shadow .6s,transform .6s}
+.frame svg{display:block;width:100%;height:100%}
+.p.on .frame{box-shadow:0 0 0 2px var(--gold),0 0 34px 6px var(--glow),0 8px 24px var(--shadow);transform:translateY(-4px)}
+.name{margin-top:2.6vh;font-size:clamp(16px,1.9vw,26px);letter-spacing:.03em;font-weight:300}
+.time{font-size:clamp(11px,1.05vw,15px);color:var(--sub);letter-spacing:.04em;margin-top:2px}
+.p.on .name,.p.on .time{color:var(--gold)}
+.card{position:fixed;right:3vw;bottom:5vh;width:min(230px,80vw);padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 24px var(--shadow)}
+.lab{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub)}
+.lab svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:1.4}
+.big{margin:7px 0 6px;font-size:24px;line-height:1}
+.big small{font-size:14px;color:var(--sub);margin-left:6px}
+.meta{font-size:10.5px;color:var(--sub);line-height:1.5}
+.date{position:fixed;left:3vw;top:4vh;font-size:14px;color:var(--sub);letter-spacing:.04em}
+.sky{position:fixed;left:6vw;right:6vw;top:3vh;height:22vh;pointer-events:none}
+.sky svg.arc{position:absolute;inset:0;width:100%;height:100%}
+.sky path{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:2 7;opacity:.45;vector-effect:non-scaling-stroke}
+.orb{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;transition:left 1s linear,top 1s linear,opacity .6s}
+#sun{border-radius:50%;background:radial-gradient(circle,#fff6d0 25%,#f6c453 60%,rgba(246,196,83,0) 72%);box-shadow:0 0 28px 10px rgba(246,196,83,.45)}
+#moon svg{width:100%;height:100%;}
+@media (max-width:700px){.row{flex-wrap:wrap;gap:3vw}.p{flex:0 0 30%}.card{position:static;margin:20px auto}main{flex-direction:column;overflow:auto;height:auto;padding:60px 5vw 30px}body{overflow:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="date" id="date"></div>
+<div class="sky" aria-hidden="true"><svg class="arc" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M3 95 Q50 -35 97 95"/></svg><div class="orb" id="sun"></div><div class="orb" id="moon"><svg viewBox="-10 -10 20 20"><circle r="8" fill="#2b3656" stroke="#8791b3" stroke-width=".4"/><g id="smg"><path id="smp" fill="#f4efe2"/></g></svg></div></div>
+<main>
+  <div class="row" id="row"></div>
+</main>
+<aside class="card" aria-live="off">
+  <div class="lab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Current prayer</div>
+  <div class="big"><span id="cn">Asr</span><small id="ct">--</small></div>
+  <div class="meta"><span id="loc">Ponnani, Kerala</span><br>Azan: <span id="ca"></span><br>Time: <span id="cr"></span></div>
+</aside>
+
+<script>
+// Edit these times (24h, HH:MM) to match your local timetable.
+var P=[
+ {n:"Fajr",t:"05:14",end:"06:30"},
+ {n:"Dhuhr",t:"12:28",end:"15:48"},
+ {n:"Asr",t:"15:48",end:"18:12"},
+ {n:"Maghrib",t:"18:12",end:"19:35"},
+ {n:"Isha",t:"19:35",end:"05:14"}
+];
+var S=[
+ // Fajr: misty pines
+ '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecee"/><stop offset="1" stop-color="#c3cbc9"/></linearGradient></defs><rect width="100" height="100" fill="url(#a)"/><g fill="#4f6559"><path d="M18 8l7 40h-14zM18 30l9 34h-18zM18 52l11 36h-22z"/><path d="M40 28l6 30h-12zM40 46l8 30h-16z" opacity=".7"/><path d="M80 24l6 34h-12zM80 44l9 34h-18z" opacity=".8"/><path d="M62 40l5 26h-10z" opacity=".5"/></g><rect x="0" y="48" width="100" height="26" fill="#eef0ef" opacity=".55"/><rect y="84" width="100" height="16" fill="#8d9a73"/><rect x="17" y="60" width="3" height="30" fill="#5b4a3a"/></svg>',
+ // Dhuhr: blue sky sun
+ '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f93e0"/><stop offset="1" stop-color="#a9d3f4"/></linearGradient><radialGradient id="s"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="url(#b)"/><circle cx="72" cy="28" r="26" fill="url(#s)"/><g fill="#fff" opacity=".95"><ellipse cx="22" cy="70" rx="16" ry="8"/><ellipse cx="34" cy="64" rx="12" ry="9"/><ellipse cx="64" cy="75" rx="15" ry="6"/><ellipse cx="90" cy="60" rx="9" ry="5"/><ellipse cx="38" cy="42" rx="7" ry="3" opacity=".7"/></g></svg>',
+ // Asr: sunlit jungle
+ '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="c" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#f6efb8"/><stop offset=".35" stop-color="#9cc06a"/><stop offset="1" stop-color="#1f5a24"/></radialGradient></defs><rect width="100" height="100" fill="url(#c)"/><path d="M12 0c6 30 2 50 8 100h-5C8 60 10 30 6 0z" fill="#4b3a22" opacity=".75"/><path d="M60 0c8 18 20 24 40 22v-22z" fill="#2f7a2c"/><path d="M0 100c10-35 30-40 48-30 8 5 10 18 4 30z" fill="#1f6a2a"/><path d="M40 100c4-30 22-34 34-24 8 8 8 16 6 24z" fill="#2c8a34"/><path d="M70 100c2-24 16-30 30-18v18z" fill="#175a22"/><path d="M20 40c14-12 28-10 38 0-14-2-26 2-38 0z" fill="#3e9a3a" opacity=".8"/><path d="M52 52c12-14 28-14 44-6-18 0-30 4-44 6z" fill="#51a944" opacity=".8"/></svg>',
+ // Maghrib: pink sunset
+ '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a3b4"/><stop offset=".7" stop-color="#f4b08f"/><stop offset="1" stop-color="#d9786a"/></linearGradient></defs><rect width="100" height="100" fill="url(#d)"/><g fill="#d4708a" opacity=".75"><ellipse cx="22" cy="22" rx="22" ry="8"/><ellipse cx="12" cy="40" rx="14" ry="10"/><ellipse cx="78" cy="14" rx="24" ry="9"/><ellipse cx="88" cy="32" rx="16" ry="8"/><ellipse cx="85" cy="78" rx="20" ry="4" fill="#c75d66"/></g><circle cx="50" cy="89" r="3" fill="#ffe3a1"/><rect y="92" width="100" height="8" fill="#e68e7e"/></svg>',
+ // Isha: night moon
+ '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#142447"/><g fill="#fff"><circle cx="14" cy="18" r=".5"/><circle cx="30" cy="10" r=".4"/><circle cx="46" cy="26" r=".4"/><circle cx="60" cy="12" r=".5"/><circle cx="84" cy="52" r=".4"/><circle cx="22" cy="62" r=".4"/><circle cx="40" cy="80" r=".5"/><circle cx="70" cy="86" r=".4"/><circle cx="92" cy="20" r=".4"/><circle cx="8" cy="86" r=".4"/><circle cx="54" cy="58" r=".3"/><circle cx="76" cy="70" r=".3"/></g><g transform="translate(80 33)"><circle r="7" fill="#26334f"/><g id="cmg"><path id="cmp" fill="#f4efe2"/></g></g></svg>'
+];
+var ICON=['wb_twilight','','',''];
+function m(t){var a=t.split(":");return +a[0]*60+ +a[1]}
+function f(min){min=(min+1440)%1440;var h=Math.floor(min/60),mi=min%60,ap=h>=12?"PM":"AM";h=h%12||12;return (h<10?"0":"")+h+":"+(mi<10?"0":"")+mi+" "+ap}
+var row=document.getElementById("row");
+P.forEach(function(p,i){
+  var d=document.createElement("div");d.className="p";
+  d.innerHTML='<div class="frame">'+S[i]+'</div><div class="name">'+p.n.toUpperCase()+'</div><div class="time" data-i="'+i+'">'+f(m(p.t))+'</div>';
+  row.appendChild(d);
+});
+function refresh(){var t=row.querySelectorAll(".time");for(var i=0;i<t.length;i++)t[i].textContent=f(m(P[i].t));var d=new Date();tick();sky(d,d.getHours()*60+d.getMinutes())}
+var MAP={fajr:0,dhuhr:1,asr:2,maghrib:3,isha:4},RISE=P[0].end;
+// Lively Wallpaper calls this with each value from LivelyProperties.json
+window.livelyPropertyListener=function(n,v){
+  if(n==="location"){document.getElementById("loc").textContent=v;return}
+  if(!/^\d{1,2}:\d{2}$/.test(v))return;
+  if(n==="sunrise")RISE=v;else if(n in MAP)P[MAP[n]].t=v;else return;
+  P[0].end=RISE;P[1].end=P[2].t;P[2].end=P[3].t;P[3].end=P[4].t;P[4].end=P[0].t;
+  if(typeof refresh==="function")refresh();
+};
+function cur(now){
+  for(var i=0;i<P.length;i++){
+    var s=m(P[i].t),e=m(P[i].end);
+    if(e>s?(now>=s&&now<e):(now>=s||now<e))return i;
+  }
+  return -1;
+}
+function tick(){
+  var d=new Date(),now=d.getHours()*60+d.getMinutes();
+  var i=cur(now),ps=row.children;
+  for(var k=0;k<ps.length;k++)ps[k].classList.toggle("on",k===i);
+  var h=d.getHours()%12||12,mi=d.getMinutes();
+  document.getElementById("ct").textContent=(h<10?"0":"")+h+":"+(mi<10?"0":"")+mi+" "+(d.getHours()>=12?"PM":"AM");
+  if(i>=0){
+    document.getElementById("cn").textContent=P[i].n;
+    document.getElementById("ca").textContent=f(m(P[i].t));
+    document.getElementById("cr").textContent=f(m(P[i].t))+" \u2013 "+f(m(P[i].end));
+  } else {
+    document.getElementById("cn").textContent="Between prayers";
+    document.getElementById("ca").textContent="\u2013";document.getElementById("cr").textContent="\u2013";
+  }
+  document.getElementById("date").textContent=d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+var SYN=29.530588853;
+function phase(r,age){var f=age/SYN,w=f<=.5,ff=w?f:1-f,k=Math.cos(2*Math.PI*ff),rx=Math.abs(k)*r;
+  return {d:"M0 "+(-r)+" A"+r+" "+r+" 0 0 1 0 "+r+" A"+rx.toFixed(2)+" "+r+" 0 0 "+(k>0?0:1)+" 0 "+(-r)+"Z",t:w?"":"scale(-1 1)"}}
+function sky(d,now){
+  var rise=m(P[0].end),set=m(P[3].t),sunEl=document.getElementById("sun"),moonEl=document.getElementById("moon"),p,day=now>=rise&&now<set;
+  if(day){p=(now-rise)/(set-rise)}else{p=((now>=set?now-set:now+1440-set))/(rise+1440-set)}
+  var q=1-p,x=3+94*p,y=q*q*95+2*q*p*-35+p*p*95;
+  var el=day?sunEl:moonEl,off=day?moonEl:sunEl;
+  el.style.opacity=1;off.style.opacity=0;
+  el.style.left=x+"%";el.style.top=y+"%";
+  var jd=d.getTime()/86400000+2440587.5,age=(((jd-2451550.1)%SYN)+SYN)%SYN;
+  var a=phase(8,age),b=phase(7,age);
+  document.getElementById("smp").setAttribute("d",a.d);document.getElementById("smg").setAttribute("transform",a.t);
+  document.getElementById("cmp").setAttribute("d",b.d);document.getElementById("cmg").setAttribute("transform",b.t);
+}
+function all(){tick();var d=new Date();sky(d,d.getHours()*60+d.getMinutes())}
+all();setInterval(function(){if(!document.hidden)all()},15000);
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "location": {"type": "textbox", "text": "Location", "value": "Ponnani, Kerala"},
+  "fajr": {"type": "textbox", "text": "Fajr (24h HH:MM)", "value": "05:14"},
+  "sunrise": {"type": "textbox", "text": "Sunrise / Fajr ends (24h)", "value": "06:30"},
+  "dhuhr": {"type": "textbox", "text": "Dhuhr (24h HH:MM)", "value": "12:28"},
+  "asr": {"type": "textbox", "text": "Asr (24h HH:MM)", "value": "15:48"},
+  "maghrib": {"type": "textbox", "text": "Maghrib (24h HH:MM)", "value": "18:12"},
+  "isha": {"type": "textbox", "text": "Isha (24h HH:MM)", "value": "19:35"}
+}
